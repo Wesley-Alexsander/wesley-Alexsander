@@ -34,6 +34,6 @@ Trabalho com dados e construo sistemas em Python, do tratamento dos dados à API
 
 [wess2.0@outlook.com](mailto:wess2.0@outlook.com)
 
-<sub>Esta página lê a API do GitHub e se redesenha a cada seis horas. No buraco negro, cada ponto é um [repositório público](https://github.com/Wesley-Alexsander?tab=repositories), e os mais novos orbitam mais perto. [Veja como funciona](.github/scripts/gerar.py).</sub>
+<sub>Esta página é desenhada com dados reais da API do GitHub. No buraco negro, cada ponto é um [repositório público](https://github.com/Wesley-Alexsander?tab=repositories), e os mais novos orbitam mais perto. [Veja como funciona](.github/scripts/gerar.py).</sub>
 
 <img src="./assets/rodape.svg" alt="Até a próxima, cowboy do espaço." width="100%">
