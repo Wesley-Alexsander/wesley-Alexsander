@@ -1,6 +1,6 @@
 <!-- Nada aqui se perde no tempo: está tudo no histórico do Git. -->
 
-<img src="./assets/topo.svg" alt="swordfish71, Wesley Alexsander. Dados e engenharia de dados. Um buraco negro com os repositórios públicos em órbita." width="100%">
+<img src="./assets/abertura.svg" alt="swordfish71, Wesley Alexsander. Dados e engenharia de dados. Um buraco negro com os repositórios públicos em órbita." width="100%">
 
 Trabalho com dados e construo sistemas em Python, do tratamento dos dados à API.
 

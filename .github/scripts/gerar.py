@@ -373,7 +373,7 @@ def main():
     criada, repos = buscar_repositorios()
     por_nome = {r['name']: r for r in repos}
     imagens = {
-        'topo': topo(repos),
+        'abertura': topo(repos),
         'telemetria': telemetria(criada, repos),
         'ficha': ficha(),
         'tec-dados': tecnologia('DADOS', ['Consulto, trato e cruzo', 'bases grandes.'], ['SQL', 'Python', 'Teradata', 'SAS', 'Databricks', 'pandas'], 'camadas', AMBAR),
