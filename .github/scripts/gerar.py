@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import random
 import urllib.request
 from collections import Counter
@@ -72,6 +73,20 @@ def buscar_repositorios():
     usuario = dados['data']['user']
     repos = [n for n in usuario['repositories']['nodes'] if n['name'].lower() != USUARIO.lower()]
     return usuario['createdAt'], repos
+
+
+def contribuicoes():
+    """Total dos últimos 12 meses, como aparece no perfil para qualquer visitante.
+
+    Inclui o trabalho em repositórios privados só como número, sem nome nem conteúdo.
+    """
+    pedido = urllib.request.Request(f'https://github.com/users/{USUARIO}/contributions', headers={'User-Agent': 'perfil'})
+    with urllib.request.urlopen(pedido, timeout=30) as resposta:
+        pagina = resposta.read().decode()
+    achado = re.search(r'([\d,]+)\s+contributions?\s+in the last year', pagina)
+    if not achado:
+        raise SystemExit('O GitHub mudou a página de contribuições.')
+    return int(achado[1].replace(',', ''))
 
 
 def data_curta(iso, com_ano=True):
@@ -240,7 +255,7 @@ def ficha():
     ))
 
 
-def telemetria(criada, repos):
+def telemetria(criada, repos, total):
     """Tudo aqui vem da API pública do GitHub, nada é digitado à mão."""
     hoje = dt.datetime.now(dt.timezone.utc)
     dias = (hoje - dt.datetime.fromisoformat(criada.replace('Z', '+00:00'))).days
@@ -248,7 +263,7 @@ def telemetria(criada, repos):
     milhar = lambda n: f'{n:,}'.replace(',', '.')
     corpo = texto(36, 46, 'TELEMETRIA', 17, AMBAR, MONO, 'letter-spacing="2"')
     corpo += f'<circle class="vivo" cx="{804 - 218}" cy="41" r="5" fill="{TEAL}"/>' + texto(804, 46, f'sinal de {data_curta(hoje.isoformat())}', 16, TEAL, MONO, 'text-anchor="end"')
-    for i, (numero, rotulo) in enumerate([(sum(map(commits, repos)), 'commits públicos'), (len(repos), 'repositórios'), (dias, 'dias a bordo')]):
+    for i, (numero, rotulo) in enumerate([(total, 'contribuições em 12 meses'), (len(repos), 'projetos à mostra'), (dias, 'dias a bordo')]):
         corpo += texto(36 + i * 262, 112, milhar(numero), 42, CLARO, SANS, 'font-weight="600"') + texto(36 + i * 262, 138, rotulo, 18, CINZA)
     corpo += '<path d="M36 164H804" stroke="#2a2f39"/>'
     linguagens = Counter(r['primaryLanguage']['name'] for r in recentes if r['primaryLanguage']).most_common(5)
@@ -273,7 +288,7 @@ def telemetria(criada, repos):
         y, nome = 410 + i * 29, repo['name']
         nome = nome if len(nome) <= 29 else nome[:28] + '…'
         corpo += texto(420, y, data_curta(repo['pushedAt'], False), 16, TEAL, MONO) + texto(496, y, escape(nome), 16, CLARO, MONO)
-    resumo = f'Telemetria ao vivo. {sum(map(commits, repos))} commits públicos, {len(repos)} repositórios, {dias} dias no GitHub.'
+    resumo = f'Telemetria ao vivo. {total} contribuições em 12 meses, {len(repos)} projetos à mostra, {dias} dias no GitHub.'
     return svg(840, 560, resumo, corpo, (
         '.vivo{animation:vivo 1.6s ease-in-out infinite}@keyframes vivo{50%{opacity:.15}}'
         '.varre{animation:v 8s linear infinite}@keyframes v{to{transform:rotate(360deg)}}'
@@ -374,14 +389,13 @@ def main():
     por_nome = {r['name']: r for r in repos}
     imagens = {
         'abertura-2': topo(repos),
-        'telemetria-2': telemetria(criada, repos),
+        'painel': telemetria(criada, repos, contribuicoes()),
         'ficha': ficha(),
         'tec-dados': tecnologia('DADOS', ['Consulto, trato e cruzo', 'bases grandes.'], ['SQL', 'Python', 'Teradata', 'SAS', 'Databricks', 'pandas'], 'camadas', AMBAR),
         'tec-sistemas': tecnologia('SISTEMAS', ['Construo APIs com banco', 'de dados e testes.'], ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Pydantic', 'pytest'], 'chave', AMBAR),
         'tec-planilhas': tecnologia('PLANILHAS', ['Automatizo o que hoje', 'é feito à mão.'], ['Excel', 'VBA', 'Python'], 'grafico', AMBAR),
         'tec-evolucao': tecnologia('EM EVOLUÇÃO', ['O que estou estudando', 'e praticando.'], ['Git', 'Linux', 'Docker', 'AWS', 'Azure', 'Google Cloud', 'PySpark', 'Hadoop', 'Hive'], 'degraus', TEAL),
         'trilha-1': trilha(),
-        'trilha-2': trilha(True),
         'rodape': rodape(),
         'missao-plataforma': missao('MISSÃO EM CURSO', 'Plataforma de gestão', ['Automação de processos e dados', 'para decidir melhor.'], 'FastAPI · PostgreSQL', 'caixas', True),
         'missao-pnad': missao('MISSÃO CONCLUÍDA', 'Pipeline da PNAD COVID', ['1,5 milhão de registros do IBGE', 'tratados em três camadas na AWS.'], 'Glue · S3 · Athena · PySpark', 'camadas', repo=por_nome.get('FIAP_Tech_Challenge_03_PNAD_COVID')),

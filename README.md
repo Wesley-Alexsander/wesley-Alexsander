@@ -6,13 +6,9 @@ Trabalho com dados e construo sistemas em Python, do tratamento dos dados à API
 
 <img src="./assets/ficha.svg" alt="Ficha de piloto. Classe: dados e engenharia de dados. Missão: construir uma plataforma do zero, com FastAPI. Foco: pipelines de dados, APIs e modelos. Academia: pós em Data Analytics, FIAP." width="100%">
 
-<img src="./assets/trilha-1.svg" alt="" width="100%">
-
 ### Com o que trabalho
 
 <img src="./assets/tec-dados.svg" alt="Dados: SQL, Python, Teradata, SAS, Databricks e pandas." width="400"> <img src="./assets/tec-sistemas.svg" alt="Sistemas: FastAPI, PostgreSQL, SQLAlchemy, Alembic, Pydantic e pytest." width="400"> <img src="./assets/tec-planilhas.svg" alt="Planilhas: Excel, VBA e Python." width="400"> <img src="./assets/tec-evolucao.svg" alt="Em evolução: Git, Linux, Docker, AWS, Azure, Google Cloud, PySpark, Hadoop e Hive." width="400">
-
-<img src="./assets/trilha-2.svg" alt="" width="100%">
 
 ### Missões
 
@@ -22,18 +18,8 @@ Trabalho com dados e construo sistemas em Python, do tratamento dos dados à API
 
 ### Telemetria
 
-<a href="https://github.com/Wesley-Alexsander?tab=repositories"><img src="./assets/telemetria-2.svg" alt="Painel com dados públicos do GitHub: commits, repositórios, dias a bordo, linguagens e últimos envios." width="100%"></a>
+<a href="https://github.com/Wesley-Alexsander?tab=repositories"><img src="./assets/painel.svg" alt="Painel com dados do GitHub: contribuições em 12 meses, projetos, dias a bordo, linguagens e últimos envios." width="100%"></a>
 
-### Conquistas
-
-- **Carga pesada:** 1,5 milhão de registros do IBGE, da carga à análise, na AWS ([ver o pipeline](https://github.com/Wesley-Alexsander/FIAP_Tech_Challenge_03_PNAD_COVID/tree/main/pipeline))
-- **Porta trancada:** autenticação de uma API, com senha protegida e token JWT ([ver o código](https://github.com/Wesley-Alexsander/fastapi_sync/blob/main/fastapi_sincrono/security.py))
-- **Olho clínico:** por que uma acurácia de 97% merece desconfiança ([ver a análise](https://github.com/Wesley-Alexsander/FIAP_Tech_Challenge_04_Obesidade#como-ler-esses-números))
-
-### Canal aberto
-
-[wess2.0@outlook.com](mailto:wess2.0@outlook.com)
-
-<sub>Esta página é desenhada com dados reais da API do GitHub. No buraco negro, cada ponto é um [repositório público](https://github.com/Wesley-Alexsander?tab=repositories), e os mais novos orbitam mais perto. [Veja como funciona](.github/scripts/gerar.py).</sub>
+<sub>Contato: [wess2.0@outlook.com](mailto:wess2.0@outlook.com) · Os números vêm do GitHub e incluem a atividade em projetos privados. [Como esta página funciona](.github/scripts/gerar.py)</sub>
 
 <img src="./assets/rodape.svg" alt="Até a próxima, cowboy do espaço." width="100%">
