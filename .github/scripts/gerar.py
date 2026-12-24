@@ -26,6 +26,23 @@ NARVAL = (
     f'<g class="corpo" fill="{AMBAR}"><circle cx="14" cy="-3" r="1.7"/><g opacity=".5"><ellipse cx="3" cy="-11" rx="2.6" ry="1.3"/><ellipse cx="-6" cy="-9" rx="2" ry="1.2"/>'
     '<ellipse cx="-13" cy="-10" rx="2.4" ry="1.100"/><ellipse cx="-20" cy="-6" rx="2" ry="1.100"/><ellipse cx="-2" cy="-5" rx="1.500" ry=".9"/><ellipse cx="-28" cy="-4" rx="1.600" ry=".8"/><ellipse cx="-13" cy="-4" rx="1.500" ry=".8"/></g></g>'
 )
+CAUDA = '<path class="cauda" d="M-38 -2C-45 -4 -49 -12 -58 -14C-58 -7 -55 -2 -50 0C-55 3 -58 8 -57 14C-49 12 -44 5 -38 3Z"/>'
+TRACO = f'fill="#141a24" stroke="{AMBAR}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"'
+JUBARTE = (
+    f'<g class="corpo" {TRACO}>{CAUDA}<path d="M46 1C40 -8 22 -13 2 -13L-9 -18L-13 -11C-24 -8 -33 -4 -41 -2L-41 3C-28 9 -10 15 10 14C28 13 42 9 46 1Z"/>'
+    '<path d="M45 2C36 5 28 4 22 1M38 8C28 10 18 10 8 8M31 11C22 13 12 13 0 11" stroke-width="1" stroke-opacity=".6" fill="none"/>'
+    f'<path class="aba" d="M10 7C5 18 -8 29 -25 31C-20 22 -12 12 -2 7Z"/><circle cx="21" cy="-3" r="1.500" fill="{AMBAR}" stroke="none"/></g>'
+)
+CACHALOTE = (
+    f'<g class="corpo" {TRACO}>{CAUDA}<path d="M47 -13C51 -9 51 1 48 5L30 7C16 13 -4 13 -20 9C-30 7 -36 4 -41 3L-41 -2C-34 -5 -28 -8 -20 -9L-16 -12L-10 -10C6 -14 32 -17 47 -13Z"/>'
+    '<path d="M45 6L27 11C24 11 23 9 24 8" fill="none"/><path d="M36 -10H42M34 -6H43M37 -2H44" stroke-width=".9" stroke-opacity=".45"/>'
+    f'<path class="aba" d="M9 9C8 15 3 19 -4 19C-3 14 -1 11 2 10Z"/><circle cx="20" cy="2" r="1.500" fill="{AMBAR}" stroke="none"/></g>'
+)
+# (x, y, tamanho) de cada peixe do cardume
+CARDUME = f'<g fill="{TEAL}">' + ''.join(
+    f'<g transform="translate({x} {y}) scale({t})"><path class="peixe" style="animation-delay:-{i * .45:.2f}s" d="M7 0C3 -3.500 -2 -3 -5 0L-9 -3.200V3.200L-5 0C-2 3 3 3.500 7 0Z"/></g>'
+    for i, (x, y, t) in enumerate([(0, 0, 1), (-18, -9, .8), (-21, 8, .9), (-39, -2, .75), (-44, 13, .7), (-41, -17, .65), (-62, 5, .6)])
+) + '</g>'
 ESTEIRA = '<g fill="#ffd9a8">' + ''.join(
     f'<circle class="bolha" style="animation-delay:-{i * .37:.2f}s" cx="{-62 - i * 11}" cy="{(-5, 4, -1, 6, -6, 2)[i % 6]}" r="{2.3 - i * .16:.1f}"/>' for i in range(11)
 ) + '</g>'
@@ -33,6 +50,7 @@ NADO = (
     '.corpo{animation:corpo 3.2s ease-in-out infinite}@keyframes corpo{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}'
     '.cauda{transform-origin:-39px 0;animation:cauda 1.6s ease-in-out infinite}@keyframes cauda{0%,100%{transform:scaleY(1) rotate(-13deg)}50%{transform:scaleY(.65) rotate(15deg)}}'
     '.aba{transform-origin:0 9px;animation:aba 3.2s ease-in-out infinite}@keyframes aba{50%{transform:rotate(-20deg)}}'
+    '.peixe{animation:peixe 2.8s ease-in-out infinite}@keyframes peixe{0%,100%{transform:translateY(-1.5px) rotate(-4deg)}50%{transform:translateY(1.5px) rotate(4deg)}}'
     '.bolha{animation:bolha 2.4s ease-in-out infinite}@keyframes bolha{0%,100%{opacity:.15}50%{opacity:.9}}'
 )
 MESES = 'JAN FEV MAR ABR MAI JUN JUL AGO SET OUT NOV DEZ'.split()
@@ -126,11 +144,14 @@ def topo(repos):
         f'<g clip-path="url(#t{i})">{texto(36, 204 + i * 34, linha, 20, AMBAR if linha[0] == ">" else "#c3c6cd", MONO, chr(120) + "ml:space=" + chr(34) + "preserve" + chr(34))}</g>'
         for i, linha in enumerate(linhas)
     )
-    # (altura, escala, opacidade, segundos para cruzar, ponto de partida)
+    # (bicho, altura, escala, opacidade, segundos para cruzar, ponto de partida)
     bando = ''.join(
         f'<g class="bando" style="animation-duration:{tempo}s;animation-delay:-{tempo * inicio:.0f}s;transform:translateX({inicio * 980 - 70:.0f}px)" opacity="{luz}">'
-        f'<g transform="translate(0 {altura}) rotate(-4) scale({escala})">{NARVAL}</g></g>'
-        for altura, escala, luz, tempo, inicio in [(62, .3, .26, 170, .74), (88, .4, .34, 140, .82), (52, .22, .2, 190, .88), (214, .56, .5, 95, .3), (252, .36, .36, 120, .2), (188, .28, .26, 150, .36), (402, .42, .34, 115, .72)]
+        f'<g transform="translate(0 {altura}) rotate(-4) scale({escala})">{bicho}</g></g>'
+        for bicho, altura, escala, luz, tempo, inicio in [
+            (JUBARTE, 82, .72, .42, 170, .74), (NARVAL, 46, .32, .3, 190, .57), (CACHALOTE, 218, .62, .42, 150, .22),
+            (CARDUME, 268, .8, .5, 105, .3), (CARDUME, 392, .6, .4, 130, .74),
+        ]
     )
     nome = lambda cor, extra: texto(34, 107, 'Wesley Alexsander', 46, cor, SANS, f'font-weight="600" letter-spacing="-.8" {extra}')
     corpo = f'''<defs>
@@ -336,13 +357,13 @@ def rodape():
         '<clipPath id="frase"><rect class="escreve" x="20" y="60" width="800" height="50"/></clipPath></defs>'
         f'<g fill="#fff">{estrelas}</g><ellipse class="nasce" cx="420" cy="216" rx="330" ry="120" fill="url(#sol)"/>'
         '<circle cx="420" cy="1010" r="806" fill="#050609" stroke="#ffc98f" stroke-width="2"/>'
-        f'<g class="parte filhote"><g transform="translate(-20 20) scale(.55)">{NARVAL}</g></g><g class="parte filhote f3"><g transform="translate(-60 -16) scale(.7)">{NARVAL}</g></g><g class="parte filhote f4"><g transform="translate(-70 26) scale(.4)">{NARVAL}</g></g><g class="parte">{ESTEIRA}{NARVAL}</g>'
+        f'<g class="parte filhote"><g transform="translate(-30 26) scale(.8)">{JUBARTE}</g></g><g class="parte filhote f3"><g transform="translate(-70 -10) scale(.55)">{CACHALOTE}</g></g><g class="parte filhote f4"><g transform="translate(-60 34) scale(.8)">{CARDUME}</g></g><g class="parte">{ESTEIRA}{NARVAL}</g>'
         + f'<g clip-path="url(#frase)">{texto(420, 94, "Até a próxima, cowboy do espaço.", 27, CLARO, MONO, chr(116) + "ext-anchor=" + chr(34) + "middle" + chr(34))}</g>'
     )
     return svg(840, 250, 'Até a próxima, cowboy do espaço.', corpo, (
         '.c{animation:c 4s ease-in-out infinite}@keyframes c{50%{opacity:.15}}.nasce{animation:s 9s ease-in-out infinite}@keyframes s{50%{opacity:.65}}'
         '.escreve{transform-origin:20px 0;animation:e 12s steps(40) infinite}@keyframes e{0%{transform:scaleX(0)}30%,100%{transform:none}}'
-        '.parte{offset-path:path("M-170 215C120 190 420 175 1010 -30");offset-rotate:auto;animation:q 16s ease-in-out infinite}'
+        '.parte{offset-path:path("M-170 205C160 150 560 175 1010 70");offset-rotate:auto;animation:q 16s ease-in-out infinite}'
         '.filhote{animation-delay:1.2s;opacity:.85}.f3{animation-delay:1.8s;opacity:.7}.f4{animation-delay:2.500s;opacity:.6}@keyframes q{0%{offset-distance:0%}70%,100%{offset-distance:100%}}'
     ))
 
